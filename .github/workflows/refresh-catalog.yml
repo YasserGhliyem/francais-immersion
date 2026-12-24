@@ -1,0 +1,37 @@
+name: Actualiser le catalogue Google Sheet
+
+on:
+  schedule:
+    # Chaque dimanche à 04:00 UTC (nouvelles vidéos YouTube + mises à jour du Sheet)
+    - cron: "0 4 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Importer le Google Sheet + flux YouTube RSS
+        run: python scripts/import_sheet.py
+
+      - name: Commit si changements
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add app/data/catalog.json app/data/channel_ids.json
+          if git diff --cached --quiet; then
+            echo "Aucun changement dans le catalogue."
+          else
+            git commit -m "chore: actualisation hebdomadaire du catalogue"
+            git push
+          fi

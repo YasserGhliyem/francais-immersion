@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Immersion FR — Yasser</title>
+  <meta name="description" content="Immersion en français par Comprehensible Input : écoute, streak, discipline." />
+  <meta name="theme-color" content="#0d0e12" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Écran de connexion (mode cloud uniquement) -->
+  <section id="login" class="login hidden">
+    <div class="login-card">
+      <div class="brand big"><span class="logo">🇫🇷</span> Immersion FR</div>
+      <p class="muted">Connecte-toi pour synchroniser PC + téléphone.</p>
+      <form id="login-form">
+        <input id="login-email" type="email" placeholder="Email" autocomplete="username" required />
+        <input id="login-password" type="password" placeholder="Mot de passe" autocomplete="current-password" required />
+        <button class="btn primary" type="submit">Se connecter</button>
+        <p id="login-error" class="error"></p>
+      </form>
+    </div>
+  </section>
+
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <div class="brand"><span class="logo">🇫🇷</span><span>Immersion FR</span></div>
+      <nav class="tabs" id="tabs">
+        <a href="#/" data-route="today">Aujourd'hui</a>
+        <a href="#/bibliotheque" data-route="library">Bibliothèque</a>
+      </nav>
+      <div class="top-actions">
+        <span id="sync-dot" class="sync-dot" title="Synchronisation"></span>
+        <button id="streak-pill" class="streak-pill" type="button" title="Voir mes stats">🔥 0</button>
+        <button id="theme-toggle" class="icon-btn" type="button" title="Thème clair / sombre">🌙</button>
+        <button id="btn-gear" class="icon-btn" type="button" title="Stats, Historique, Imtihan & Réglages" aria-label="Menu réglages">⚙️</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============================== AUJOURD'HUI -->
+      <section id="view-today" class="view">
+        <!-- Message de motivation + 3 cartes stats : disparaît après 30 s, au clic Play, ou via × -->
+        <div id="intro-hero" class="intro-hero">
+          <div class="intro-head">
+            <p id="coach-line" class="coach-line"></p>
+            <button id="btn-dismiss-hero" class="dismiss-btn" type="button" title="Masquer">×</button>
+          </div>
+          <div class="stats">
+            <div class="card stat">
+              <div class="stat-label">Streak</div>
+              <div class="stat-value"><span id="stat-streak">0</span><small> jours 🔥</small></div>
+              <div class="stat-sub" id="stat-best">Record : 0 j</div>
+            </div>
+            <div class="card stat">
+              <div class="stat-label">Total d'écoute</div>
+              <div class="stat-value" id="stat-total">0 min</div>
+              <div class="stat-sub" id="stat-month">Ce mois : 0 min</div>
+            </div>
+            <div class="card stat level-card">
+              <div class="stat-label">Mon niveau</div>
+              <div class="stat-value">Level <span id="stat-level">1</span></div>
+              <div class="progress"><div id="level-bar" class="progress-fill"></div></div>
+              <div class="stat-sub" id="level-sub">0 min / 50 h → Level 2</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COMPTEUR JOURNALIER : TOUJOURS VISIBLE -->
+        <div id="daily-bar" class="card daily-bar">
+          <div class="daily-top">
+            <div class="daily-left">
+              <span id="daily-dot" class="live-dot"></span>
+              <span id="today-clock" class="daily-clock">00:00</span>
+              <span id="today-goal" class="daily-target">/ 30:00</span>
+              <span id="today-status" class="daily-status">— baqi 30 min</span>
+            </div>
+            <div class="daily-right">
+              <span id="ms-goal" class="ms">✅ 30 min</span>
+              <span id="ms-limit" class="ms">🛑 45 min</span>
+              <div id="today-badge" class="badge-row"></div>
+            </div>
+          </div>
+          <div class="daily-track">
+            <div id="daily-fill" class="daily-fill"></div>
+            <div id="daily-tick" class="daily-tick" title="Objectif validé"></div>
+          </div>
+          <div id="today-devices" class="muted small daily-sub hidden"></div>
+        </div>
+
+        <!-- Carte Mode Imtihan : visible UNIQUEMENT si actif -->
+        <div id="exam-card" class="card exam-card hidden"></div>
+
+        <!-- Mini-barre si un audio local joue pendant qu'on est sur un autre mode -->
+        <div id="audio-mini" class="card audio-mini hidden">
+          <div class="audio-mini-left">
+            <span class="live-dot on"></span>
+            <span id="audio-mini-title" class="audio-mini-title">—</span>
+          </div>
+          <div class="audio-mini-actions">
+            <button id="audio-mini-toggle" class="btn ghost small-btn" type="button">⏸ Pause</button>
+            <button id="audio-mini-open" class="btn ghost small-btn" type="button">🎵 Ouvrir</button>
+          </div>
+        </div>
+
+        <!-- Sélecteur des 3 modes d'écoute -->
+        <div class="mode-tabs" id="mode-tabs" role="tablist">
+          <button type="button" class="mode-tab active" data-mode="youtube">🎬 Vidéo YouTube</button>
+          <button type="button" class="mode-tab" data-mode="audios">🎵 Mes Audios <span id="audios-count" class="tab-pill hidden">0</span></button>
+          <button type="button" class="mode-tab" data-mode="spotify">🎧 Mode Spotify / Podcast <span id="spotify-live-dot" class="tab-dot hidden"></span></button>
+        </div>
+
+        <!-- ===================== MODE 1 : VIDÉO YOUTUBE ===================== -->
+        <div id="panel-youtube" class="mode-panel">
+          <div class="card player-card">
+            <div class="player-frame">
+              <div id="yt-player"></div>
+              <div id="player-empty" class="player-empty">Choisis une vidéo ci-dessous ▼</div>
+              <div id="player-lock" class="player-lock hidden">
+                <div class="lock-icon">🔒</div>
+                <div id="player-lock-text">Hissa dyal l-youm salat.</div>
+                <div id="player-lock-timer" class="muted"></div>
+              </div>
+            </div>
+            <div class="now-playing">
+              <div class="np-meta">
+                <div id="np-title" class="np-title">—</div>
+                <div id="np-source" class="muted small"></div>
+              </div>
+              <div class="np-actions">
+                <a id="np-open" class="btn ghost small-btn" target="_blank" rel="noopener">YouTube ↗</a>
+                <a id="np-channel" class="btn ghost small-btn" target="_blank" rel="noopener">Ouvrir la chaîne ↗</a>
+              </div>
+            </div>
+            <form id="paste-form" class="paste-form">
+              <input id="paste-input" type="text" placeholder="Colle un lien YouTube (vidéo ou playlist)…" />
+              <button class="btn primary" type="submit">▶ Lire</button>
+            </form>
+          </div>
+
+          <!-- À SUIVRE directement sous le player -->
+          <div id="up-next-card" class="card up-next-card">
+            <div class="card-head">
+              <h3>⏭️ À suivre <span id="up-next-badge" class="chip hidden"></span></h3>
+              <button id="btn-upnext-all" class="btn ghost small-btn hidden" type="button">Liste complète</button>
+            </div>
+            <div id="up-next-body"></div>
+          </div>
+
+          <!-- Suggestions du jour -->
+          <div class="card">
+            <div class="card-head">
+              <h3>✨ Suggestions du jour <span id="sugg-level" class="chip">Level 1</span></h3>
+              <button id="btn-reshuffle" class="btn ghost small-btn" type="button">🔀 Autres</button>
+            </div>
+            <div id="suggestions" class="sugg-grid"></div>
+          </div>
+        </div>
+
+        <!-- ===================== MODE 2 : MES AUDIOS (IndexedDB) ===================== -->
+        <div id="panel-audios" class="mode-panel hidden">
+          <div class="card audios-card">
+            <div class="card-head">
+              <div>
+                <h3>🎵 Mes Audios</h3>
+                <div class="muted small">Enregistrés localement sur cet appareil (IndexedDB) · lecture écran éteint active</div>
+              </div>
+              <label class="btn primary small-btn">
+                ➕ Ajouter des audios
+                <input id="audio-upload" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" multiple hidden />
+              </label>
+            </div>
+
+            <div id="audio-player-box" class="audio-player-box">
+              <div class="audio-now">
+                <div>
+                  <div id="audio-now-title" class="np-title">Aucun audio sélectionné</div>
+                  <div id="audio-now-status" class="muted small">Ajoute tes fichiers MP3, M4A ou WAV ci-dessous</div>
+                </div>
+                <div class="audio-nav-btns">
+                  <button id="audio-prev" class="icon-btn" type="button" title="Précédent">⏮</button>
+                  <button id="audio-next" class="icon-btn" type="button" title="Suivant">⏭</button>
+                </div>
+              </div>
+              <audio id="local-audio-el" controls playsinline preload="metadata"></audio>
+              <div id="audio-lock-banner" class="lock-banner hidden"></div>
+            </div>
+
+            <div id="audio-list" class="audio-list"></div>
+          </div>
+        </div>
+
+        <!-- ===================== MODE 3 : MODE SPOTIFY / PODCAST ===================== -->
+        <div id="panel-spotify" class="mode-panel hidden">
+          <div class="card spotify-card">
+            <div class="spotify-head">
+              <h3>🎧 Mode Spotify / Podcast</h3>
+              <p class="muted small">Ghadi t-sma3 f Spotify, Apple Podcasts wla app externe ? Lanci l-chrono hna — kay-hseb b <code>Date.now()</code> wakha l-écran tafi w kay-tzad directement f compteur dyal nhar.</p>
+            </div>
+            <div class="spotify-chrono-box">
+              <div id="sp-chrono" class="sp-chrono">00:00</div>
+              <div id="sp-state" class="muted small">Prêt à lancer</div>
+            </div>
+            <div class="spotify-controls">
+              <input id="sp-label" type="text" placeholder="Ex : InnerFrench #45, Spotify podcast…" />
+              <div class="ext-actions">
+                <button id="btn-ext" class="btn primary" type="button">▶ Démarrer le chrono</button>
+                <button id="btn-sp-reset" class="btn ghost" type="button" title="Remettre l'affichage de cette session à 0">↺ Zéro</button>
+                <a id="ext-open" class="btn ghost hidden" target="_blank" rel="noopener">Ouvrir le lien ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div id="podcast-day" class="podcast-day"></div>
+        </div>
+      </section>
+
+      <!-- ============================== BIBLIOTHÈQUE -->
+      <section id="view-library" class="view hidden">
+        <div class="lib-toolbar card">
+          <input id="lib-search" type="search" placeholder="Rechercher une chaîne, un podcast, une playlist…" />
+          <div id="lib-levels" class="chips"></div>
+          <div id="lib-types" class="chips"></div>
+        </div>
+        <details class="card custom-add">
+          <summary>➕ Ajouter mon propre contenu</summary>
+          <form id="custom-form" class="custom-form">
+            <input id="c-title" placeholder="Titre" required />
+            <input id="c-url" placeholder="Lien (YouTube vidéo/playlist, Spotify, site…)" required />
+            <select id="c-level">
+              <option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option>
+              <option value="4">Level 4</option><option value="5">Level 5</option><option value="6">Level 6</option>
+              <option value="7">Level 7</option>
+            </select>
+            <select id="c-type"><option value="video">Vidéo</option><option value="podcast">Podcast / audio</option></select>
+            <button class="btn primary" type="submit">Ajouter</button>
+          </form>
+        </details>
+        <p id="lib-count" class="muted small"></p>
+        <div id="lib-list" class="lib-list"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" id="bottom-nav">
+      <a href="#/" data-route="today">🏠<span>Aujourd'hui</span></a>
+      <a href="#/bibliotheque" data-route="library">📚<span>Biblio</span></a>
+      <button type="button" id="btn-gear-mobile">⚙️<span>Menu</span></button>
+    </nav>
+  </div>
+
+  <!-- ============================== MENU ⚙️ (Stats, Historique, Imtihan & Jokers, Réglages) -->
+  <div id="gear-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="modal-card gear-card">
+      <div class="gear-header">
+        <div class="gear-title">⚙️ Mon Espace</div>
+        <button id="gear-close" class="dismiss-btn" type="button" aria-label="Fermer">×</button>
+      </div>
+      <div class="gear-tabs" id="gear-tabs">
+        <button type="button" class="active" data-gtab="stats">📊 Mes Stats</button>
+        <button type="button" data-gtab="history">📅 Historique</button>
+        <button type="button" data-gtab="shield">🛡️ Imtihan & Jokers</button>
+        <button type="button" data-gtab="settings">⚙️ Réglages</button>
+      </div>
+
+      <!-- Tab 1 : Mes Stats -->
+      <div id="gtab-stats" class="gear-pane">
+        <div class="stats gear-stats">
+          <div class="card stat">
+            <div class="stat-label">Streak</div>
+            <div class="stat-value"><span id="g-stat-streak">0</span><small> jours 🔥</small></div>
+            <div class="stat-sub" id="g-stat-best">Record : 0 j</div>
+          </div>
+          <div class="card stat">
+            <div class="stat-label">Total d'écoute</div>
+            <div class="stat-value" id="g-stat-total">0 min</div>
+            <div class="stat-sub" id="g-stat-month">Ce mois : 0 min</div>
+          </div>
+          <div class="card stat level-card">
+            <div class="stat-label">Mon niveau</div>
+            <div class="stat-value">Level <span id="g-stat-level">1</span></div>
+            <div class="progress"><div id="g-level-bar" class="progress-fill"></div></div>
+            <div class="stat-sub" id="g-level-sub">0 min / 50 h → Level 2</div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:0.8rem">
+          <h3>⏱️ Aujourd'hui</h3>
+          <div id="g-today-summary" class="muted small"></div>
+        </div>
+      </div>
+
+      <!-- Tab 2 : Historique -->
+      <div id="gtab-history" class="gear-pane hidden">
+        <div class="card">
+          <div class="card-head"><h3>📅 30 derniers jours</h3><span id="hist-summary" class="muted small"></span></div>
+          <div id="hist-chart" class="hist-chart"></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>🛡️ Jokers & Mode Imtihan</h3>
+            <div id="hist-shields"></div>
+          </div>
+          <div class="card">
+            <h3>🎬 Dernières écoutes</h3>
+            <div id="hist-sessions"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3 : Mode Imtihan & Jokers -->
+      <div id="gtab-shield" class="gear-pane hidden">
+        <div id="gear-shield-body"></div>
+      </div>
+
+      <!-- Tab 4 : Réglages -->
+      <div id="gtab-settings" class="gear-pane hidden">
+        <div class="grid-2" style="margin-top:0">
+          <div class="card">
+            <h3>👤 Profil</h3>
+            <form id="settings-form" class="settings-form">
+              <label>Prénom <input id="s-name" /></label>
+              <label>Heures d'écoute déjà faites avant l'app <input id="s-start" type="number" min="0" step="1" /></label>
+              <button class="btn primary" type="submit">Enregistrer</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3>☁️ Données</h3>
+            <div id="data-mode"></div>
+            <div class="settings-actions">
+              <button id="btn-export" class="btn ghost" type="button">⬇ Exporter (JSON)</button>
+              <label class="btn ghost">⬆ Importer <input id="file-import" type="file" accept="application/json" hidden /></label>
+              <button id="btn-signout" class="btn ghost hidden" type="button">Se déconnecter</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>📏 Règles</h3>
+            <ul class="rules" id="rules-list"></ul>
+          </div>
+          <div class="card">
+            <h3>📚 Catalogue</h3>
+            <p class="muted small" id="catalog-info"></p>
+            <p class="muted small">Mise à jour : <code>python scripts/import_sheet.py</code> (ou automatique chaque semaine via GitHub Actions).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal générique (alertes, wizard Joker / Mode Imtihan, preuves) -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div id="modal-body"></div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+  <div id="toasts" class="toasts"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

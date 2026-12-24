@@ -1,0 +1,57 @@
+name: Rappels Telegram (Immersion FR)
+
+on:
+  schedule:
+    # Heures Maroc (Africa/Casablanca) : 12:00, 18:30, 23:00
+    # On planifie les 2 équivalents UTC (UTC+1 normal + UTC+0 Ramadan) :
+    # scripts/send_reminders.py vérifie l'heure locale exacte Maroc + anti-doublon DB.
+    - cron: "0 11,12 * * *"    # Midi (12:00 Maroc)
+    - cron: "30 17,18 * * *"   # L-3chiya (18:30 Maroc)
+    - cron: "0 22,23 * * *"    # Lil / Alerte Streak (23:00 Maroc)
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Créneau à tester (laisse vide pour détection auto)"
+        required: false
+        type: choice
+        options:
+          - ""
+          - midi
+          - soir
+          - nuit
+      dry_run:
+        description: "Simulation uniquement (ne rien envoyer sur Telegram)"
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Envoyer rappel Telegram si journée non validée
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          SUPABASE_USER_ID: ${{ secrets.SUPABASE_USER_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          APP_URL: ${{ secrets.APP_URL }}
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.slot }}" ]; then
+            ARGS="$ARGS --force-slot ${{ inputs.slot }}"
+          fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          python scripts/send_reminders.py $ARGS

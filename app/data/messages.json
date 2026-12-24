@@ -1,0 +1,157 @@
+{
+ "_doc": "Bibliothèque de messages du coach. Placeholders : {name} {streak} {today_min} {left_min} {goal_min} {level} {hours} {exam_end}. Chaque id doit rester unique (anti-répétition Telegram).",
+ "telegram": {
+  "midi": [
+   {"id": "mi01", "tone": "hnin", "text": "Sbah l-khir a {name} ☀️ Nhar jdid, 30 min dyal l-Français kaytsennawk. Qahwa + vidéo = combo nadi."},
+   {"id": "mi02", "tone": "khedma", "text": "{name}, l-entretien li kat-hlem bih ghadi y-koun b l-Français. Kolla dqiqa l-youm rah investissement f dak nhar. 🎯"},
+   {"id": "mi03", "tone": "dahk", "text": "Coucou {name} 👋 Ana l-app dyalek. Ma kan-dirch l-ghadab... walakin rah kan-chof f l-compteur: 0 min. Yallah?"},
+   {"id": "mi04", "tone": "walida", "text": "Tkhayel l-walida mli t-sma3ek kat-hder l-Français b tlaqa f l-hfla dyal l-Master 🥹 Had l-farha kat-bda b 30 min l-youm."},
+   {"id": "mi05", "tone": "hnin", "text": "Ma t-stresch a {name}. Ma kayn la grammaire la imtihan. Ghir t-farraj w khalli l-mokh y-khdem bouhdo. 30 min. That's it."},
+   {"id": "mi06", "tone": "qaseh", "text": "{name}, l-ghedda dyalek kat-t-bna daba, machi f lil. Hell l-app w 3tini 30 min qbel ma y-chddek nhar."},
+   {"id": "mi07", "tone": "khedma", "text": "Recruteurs kay-qalbo 3la profils li kay-tewasslo b Français mzyan. Bach t-koun nta dak l-profil: 30 min l-youm, {name}. 💼"},
+   {"id": "mi08", "tone": "dahk", "text": "Breaking news 📰 : {name} mazal ma t-farrajch f ta chi vidéo b l-Français l-youm. Les experts sont inquiets."},
+   {"id": "mi09", "tone": "hnin", "text": "Streak dyalek f {streak} jours 🔥 Rak bnitiha b sbar. Ma t-khallihach t-tfa l-youm a {name}."},
+   {"id": "mi10", "tone": "khedma", "text": "Kolla vidéo li kat-sma3ha rah kat-zid kelma f l-cerveau dyalek. Mn ba3d 3 chhor ghadi t-chof l-farq f les réunions. Bda daba."},
+   {"id": "mi11", "tone": "dahk", "text": "{name}, Alice Ayel w Easy French kaytsennawk f l-salle d'attente 🪑 Ma t-khallihomch y-tsennaw bzaf."},
+   {"id": "mi12", "tone": "walida", "text": "Dir-ha l-walida w l-rassek: 30 min dyal l-Français l-youm. Hadi dyal l-mostaqbal, machi dyal l-école. ❤️"},
+   {"id": "mi13", "tone": "hnin", "text": "Fiq m3a rassek a {name}, chreb chi haja skhouna, w 7ell vidéo khfifa. L-Français kay-dkhol b l-hdou2, machi b z-zerba."},
+   {"id": "mi14", "tone": "qaseh", "text": "Ma kaynch 'ghedda n-bda'. Kayn ghir 'daba'. 30 min, {name}. Yallah."},
+   {"id": "mi15", "tone": "khedma", "text": "Total dyalek: {hours}h. Kolla nhar kat-qarreb l-Level jdid w l-entretien b Français ma ghadich y-khle3k. 🚀"},
+   {"id": "mi16", "tone": "dahk", "text": "Psst {name}... l-oreilles dyalek kaygoulou liya bghaw chwiya dyal l-Français l-youm 👂🇫🇷"}
+  ],
+  "soir": [
+   {"id": "so01", "tone": "dahk", "text": "{name} finak? 👀 Nhar qreb y-mchi w l-compteur mazal f {today_min} min. Ma t-khallinich n-ji n-qalleb 3lik!"},
+   {"id": "so02", "tone": "hnin", "text": "Salit l-khedma/l-qraya? Daba l-waqt dyalek a {name}. Vidéo + canapé + 30 min = nhar validé ✅"},
+   {"id": "so03", "tone": "khedma", "text": "Li kay-tla3 f l-carrière machi l-akthar dkaa, huwa li kay-bqa constant. 30 min l-youm, {name}. Bla ma t-fakkar."},
+   {"id": "so04", "tone": "walida", "text": "L-walida dima kat-goul 'l-qlil m3a d-dawam ahsen mn l-kthir li kay-t-qta3'. 30 min, a {name}. Daba."},
+   {"id": "so05", "tone": "qaseh", "text": "Instagram 3tak chi haja l-youm? La. L-Français ghadi y-3tik khedma. Khtar mzyan, {name}."},
+   {"id": "so06", "tone": "dahk", "text": "Rapport de la soirée 📊 : {name} → 0 vidéo, Netflix → kay-tsenna. Inversi l-ordre daba w ghadi n-sameh lik 😏"},
+   {"id": "so07", "tone": "hnin", "text": "Ila 3ayan, khtar chi vidéo sahla dyal Level {level}. Ma kayn hta pression, ghir t-farraj. 🛋️"},
+   {"id": "so08", "tone": "khedma", "text": "Tkhayel l-entretien: 'Pouvez-vous vous présenter ?' — w nta kat-jaweb b tlaqa. Hadchi kay-t-bna dba, f had l-3chiya."},
+   {"id": "so09", "tone": "dahk", "text": "{name}, l-streak dyalek ({streak} 🔥) sift liya message: 'Goul l-{name} ma y-nsanich l-youm' 🥺"},
+   {"id": "so10", "tone": "qaseh", "text": "Baqi lik {left_min} min bach t-valider. Rah ma chi montagne. Hell l-app."},
+   {"id": "so11", "tone": "hnin", "text": "Nhar twil? Mfhoum. Dir 30 min dyal écoute w ntsenna l-ghedda m3ak. Nta qadd, {name}. 💛"},
+   {"id": "so12", "tone": "khedma", "text": "Kolla sa3a dyal l-écoute kat-qarrbek l-Level {level}+1. L-progress bar kat-tsennak, {name}."},
+   {"id": "so13", "tone": "dahk", "text": "Rani hna, kan-tsenna, b sbar... 🧘 walakin sbar dyali 3ndo limite f 23:00 😤"},
+   {"id": "so14", "tone": "walida", "text": "Kolla marra kat-tbattel, kat-ta2akhar l-nhar li ghadi t-ferrah fih l-walida b l-khedma li bghiti. Yallah {name}."},
+   {"id": "so15", "tone": "qaseh", "text": "{name}, l-motivation kat-ji mor l-action, machi qbel. Bda l-vidéo w ghadi t-ji bouhdha."},
+   {"id": "so16", "tone": "dahk", "text": "Les Français kay-ghelqou l-boulangeries f 19h. Ana kan-ghleq sbar dyali f 23h. Ma t-khallinach n-wslo l-temma 🥖"}
+  ],
+  "nuit": [
+   {"id": "nu01", "tone": "qaseh", "text": "🚨 {name}, alerte streak! {streak} jours ghadi y-mchiw f l-ma ila ma dertich {left_min} min qbel 03:00. Daba wla 3mmer."},
+   {"id": "nu02", "tone": "dahk", "text": "{name} finak?! 😱 Nhar qreb y-mchi w nta mazal ma jitich. Duolingo kan y-ji y-qalleb 3lik f dar... ana ghir n-sift had l-message (daba)."},
+   {"id": "nu03", "tone": "qaseh", "text": "Machi l-youm li ghadi t-tlaqa fih m3a rassek? {left_min} min baqyin. Hell l-app, ma kaynch excuse."},
+   {"id": "nu04", "tone": "hnin", "text": "Wakha 3ayan a {name}, dir ghir chi vidéo khfifa f l-fraach. {left_min} min w n-3asso kolna mrta7in. 🌙"},
+   {"id": "nu05", "tone": "khedma", "text": "Ghedda f l-entretien ma ghadich y-swlok 'wach kont 3ayan?'. Ghadi y-swlok b l-Français. {left_min} min, daba."},
+   {"id": "nu06", "tone": "qaseh", "text": "{name}, rah ma kat-kdebch 3liya, kat-kdeb 3la rassek. {streak} jours dyal l-khedma, ma t-dayy3homch 3la ghfla."},
+   {"id": "nu07", "tone": "dahk", "text": "Dernière chance 🎬 : l-streak dyalek kay-sbah f l-bhar w ghir nta li 3ndek l-bouée. {left_min} min, yallah!"},
+   {"id": "nu08", "tone": "walida", "text": "L-walida n3sat w hiya kat-d3i lik b t-tawfiq. Kammel nta l-hissa dyalek: {left_min} min qbel ma t-n3es. 🤲"},
+   {"id": "nu09", "tone": "qaseh", "text": "23:00. Ma kayn la 'ghedda' la 'mn ba3d'. {left_min} min wla streak y-rja3 l-0. Nta khtar."},
+   {"id": "nu10", "tone": "hnin", "text": "Ma t-n3esch b had l-hessa dyal 'ma dertch'. 3tiha {left_min} min daba w n3es b qalb mrta7, {name}. 😴"},
+   {"id": "nu11", "tone": "dahk", "text": "Les statistiques sont formelles : 100% dyal li kay-validiw qbel ma y-n3so kay-fiqo farhanin. Coincidence? Je ne crois pas 🤓"},
+   {"id": "nu12", "tone": "qaseh", "text": "{name}, la discipline c'est faire ce qu'il faut même quand t'as pas envie. Daba huwa dak l-waqt."},
+   {"id": "nu13", "tone": "khedma", "text": "L-profil li bghiti y-koun 3ndek f LinkedIn kay-t-bna f hadi l-lilat bhal hadi. {left_min} min, {name}."},
+   {"id": "nu14", "tone": "dahk", "text": "🔥 {streak} → 💀 0 ? Ma t-khallinich n-sift had l-emoji ghedda. {left_min} min, allah y-hfdek."},
+   {"id": "nu15", "tone": "hnin", "text": "Ghir podcast f l-oreilles w nta mtekki. Hadi akhir 7aja kan-tlab mnek l-youm. {left_min} min, a sahbi."}
+  ],
+  "partial": [
+   {"id": "pa01", "tone": "hnin", "text": "Bditi mzyan a {name} 👏 {today_min} min deja. Baqi ghir {left_min} min w nhar validé!"},
+   {"id": "pa02", "tone": "dahk", "text": "{today_min} min... ya3ni nta f nouss tariq. Ma t-khallinich f nouss l-film 🍿 Kammel {left_min} min!"},
+   {"id": "pa03", "tone": "qaseh", "text": "{today_min}/{goal_min} min. Ma bditich bach t-waqqef f nouss. Kammel {left_min} min, {name}."},
+   {"id": "pa04", "tone": "khedma", "text": "Rak deja f {today_min} min. Li kay-sali l-khedma dyalo kay-tmayez. Baqi {left_min} min."},
+   {"id": "pa05", "tone": "dahk", "text": "Progress bar dyal l-youm: {today_min} min ▓▓▓░░░ — kay-tsenna l-baqi ({left_min} min) bhal chi wahed tsenna l-couscous nhar l-jem3a 🍲"},
+   {"id": "pa06", "tone": "hnin", "text": "Nadi {name}, rak bditi! {left_min} min akhrin w n-goulo 'safi, validé' ✅"},
+   {"id": "pa07", "tone": "walida", "text": "L-walida kat-goul: 'li bda chi haja y-kammelha'. {left_min} min baqyin, a {name}."},
+   {"id": "pa08", "tone": "qaseh", "text": "{left_min} min. Ma chi ktar mn chi épisode dyal chi série. Ma 3ndekch excuse."},
+   {"id": "pa09", "tone": "dahk", "text": "Ana kan-chof {today_min} min f l-compteur w kan-goul 'wa3r, ghir chwiya w y-sali' 😎 {left_min} min, go!"},
+   {"id": "pa10", "tone": "khedma", "text": "Kolla dqiqa kat-tzad l-total dyalek ({hours}h). Kammel {left_min} min w qarreb l-Level jdid 📈"}
+  ],
+  "exam": [
+   {"id": "ex01", "tone": "hnin", "text": "Bon courage f l-imtihanat a {name} 📚 Ghir 10 min dyal l-Français l-youm bach l-streak y-bqa hay. Ma t-nsach!"},
+   {"id": "ex02", "tone": "hnin", "text": "Mode Imtihan ✅ — 10 min f l-pause dyal révision. Podcast f l-oreilles w safi, {name}."},
+   {"id": "ex03", "tone": "dahk", "text": "Bin chapitre w chapitre, 10 min dyal l-Français = récréation li kat-hseb 🎒 Yallah {name}."},
+   {"id": "ex04", "tone": "qaseh", "text": "Mode Imtihan machi mode 'nsa kolchi'. 10 min, {name}. L-mohim ma t-waqqefch."},
+   {"id": "ex05", "tone": "khedma", "text": "Nta kat-qra l-Master w kat-bni l-Français f nafs l-waqt. Hadchi li kay-farraq l-profils. 10 min l-youm 💪"},
+   {"id": "ex06", "tone": "walida", "text": "L-walida d3at lik b n-najah f l-imtihan. W ana kan-tlab ghir 10 min dyal l-Français. Deal? 🤝"},
+   {"id": "ex07", "tone": "hnin", "text": "Rak f Mode Imtihan htal {exam_end}. 10 min l-youm w rja3 l-révision dyalek. Courage a {name}!"},
+   {"id": "ex08", "tone": "dahk", "text": "10 min. Ya3ni 2 vidéos dyal Easy French wla wahed podcast sghir. Hata l-cerveau dyalek ghadi y-chkrek 🧠"}
+  ],
+  "exam_checkin": [
+   {"id": "ec01", "tone": "hnin", "text": "{name}, check-in sghir: wach mazal m3a daght d-l-imtihanat? Hell l-app w goul liya b sraha 🙏"},
+   {"id": "ec02", "tone": "qaseh", "text": "Mode Imtihan khddam htal {exam_end}. Wach mazal kayn l-imtihan b sah, wla wllat 3ada? Jaweb f l-app."},
+   {"id": "ec03", "tone": "dahk", "text": "Kan-dir l-tafqid 🕵️ : wach l-imtihanat mazal? Ila salaw, l-Mode Imtihan khasso y-tsalla 😉"}
+  ],
+  "tough": [
+   {"id": "to01", "tone": "qaseh", "text": "{name}, kan-chof bzaf dyal jokers w 'baqi' had l-ayyam. Rah ma kat-kdebch 3liya asahbi, rah kat-dayya3 rassek. Ana ma khassnich hadchi, khasni n-chofek b3id!"},
+   {"id": "to02", "tone": "qaseh", "text": "Sraha? L-3gaz bda y-rbah. Ma n-khallihch. 30 min l-youm, bla joker, bla excuse. Nta ahsen mn hadchi, {name}."},
+   {"id": "to03", "tone": "qaseh", "text": "Ila kont ghadi n-goul lik ghir li bghiti t-sma3, ma n-koun sahbek. Rja3 l-l-indibat, {name}. Daba."},
+   {"id": "to04", "tone": "qaseh", "text": "L-bareh ma validitich. L-youm machi 'ghir nhar akhor'. L-youm huwa li kay-qarrer wach nta li kat-hkem f rassek wla l-3gaz."},
+   {"id": "to05", "tone": "qaseh", "text": "{name}, l-carrière li bghiti ma kat-tsenna hta wahed. W hta l-walida ma ghadich t-tsenna l-dahr. 30 min. Daba."},
+   {"id": "to06", "tone": "qaseh", "text": "Joker machi droit, huwa i7tiyat. Ila wllat kat-sta3mlo kolla simana, rah kat-gha33ech f l-match dyalek."},
+   {"id": "to07", "tone": "qaseh", "text": "Ma ghadich n-goul lik 'mafi mouchkil'. Kayn mouchkil. W l-hall dyalo f yeddek: hell l-app w dir l-hissa."},
+   {"id": "to08", "tone": "hnin", "text": "Kan-goulha lik hit kan-bghik t-nja7: rja3 l-rythm dyalek. 30 min l-youm, w ghadi t-chof rassek kat-tla3 3awtani. 💪"}
+  ],
+  "comeback": [
+   {"id": "cb01", "tone": "hnin", "text": "L-streak tqta3? Machi mouchkil, {name}. L-mohim huwa l-youm. Nhar 1 dyal streak jdida kay-bda daba 🌱"},
+   {"id": "cb02", "tone": "qaseh", "text": "Streak = 0. Nta li khtariti hadchi l-bareh. L-youm t-qder t-khtar l-3aks. 30 min."},
+   {"id": "cb03", "tone": "dahk", "text": "Bhal Rocky 🥊 : machi chhal mn marra tihti, chhal mn marra nodti. Nod a {name}, 30 min!"},
+   {"id": "cb04", "tone": "khedma", "text": "Total dyalek mazal {hours}h — ma tdayya3 walou. Ghir l-streak li rja3 l-0. Bniha 3awtani mn l-youm."},
+   {"id": "cb05", "tone": "walida", "text": "L-walida ma kat-hseb ch-hal mn marra tihti. Kat-hseb wach nodti. Yallah {name}, nhar 1."},
+   {"id": "cb06", "tone": "hnin", "text": "Fresh start ✨ Ma kayn la l-ghadab la l-hukm. Ghir vidéo wahda w n-bdaw mn jdid, {name}."}
+  ]
+ },
+ "app": {
+  "greeting": [
+   {"id": "gr01", "text": "Salam {name} 👋 Chno ghadi n-sma3o l-youm?"},
+   {"id": "gr02", "text": "Marhba {name}! L-oreilles wajdin? 🎧"},
+   {"id": "gr03", "text": "{name}, l-Français kay-tsennak. Ghir t-farraj, bla stress."},
+   {"id": "gr04", "text": "Ahlan {name} ✨ L-mokh dyalek kay-t3allem w nta mtekki."},
+   {"id": "gr05", "text": "Yallah {name}, vidéo wahda w n-chofo fin ghadi y-wsselna l-youm."},
+   {"id": "gr06", "text": "Salut {name} ! Aujourd'hui, on écoute, on comprend, on kiffe."}
+  ],
+  "validated": [
+   {"id": "va01", "text": "Bsahtek a {name}! 🎉 Validiti nharek w hfedti streak ({streak} 🔥). T-qder t-waqaf daba wla t-kammel htal 45 min."},
+   {"id": "va02", "text": "30 min ✅ Nhar validé, a {name}! L-walida ghadi t-koun fakhoura bik. Kammel ila bghiti, htal 45 min max."},
+   {"id": "va03", "text": "Mabrouk {name}! 🏆 Nhar jdid f l-streak. Rak kat-bni l-Français dyalek b-hjar sghira w s-sahha."},
+   {"id": "va04", "text": "Validé! 🔥 {streak} jours. Hadchi howa l-indibat li kay-saybo l-carrières. T-qder t-waqaf daba."},
+   {"id": "va05", "text": "Safi a {name}, l-hissa dyal l-youm f l-jib ✅ Ila mazal 3ndek l-khater, kammel chwiya (max 45 min)."},
+   {"id": "va06", "text": "Bravo ! 30 minutes d'immersion. Le {name} du futur te remercie déjà 🙌"}
+  ],
+  "validated_light": [
+   {"id": "vl01", "text": "Okey a {name}, 10 min salaw ✅ Streak mahfouda. Rja3 daba l-révision/l-raha dyalek."},
+   {"id": "vl02", "text": "Bsahtek! 🛡️ Objectif réduit validé, l-streak ma t-harrsatch. L-mohim ma t-waqqefch."},
+   {"id": "vl03", "text": "10 min ✅ Rak bnit l-3ada hta f nhar s3ib. Hadchi li kay-farraq. Sir t-rtah."}
+  ],
+  "limit": [
+   {"id": "li01", "text": "Safi baraka l-youm asab3! ✋ Sir t-rtah wla qra réseau. L-indibat huwa 45 min kolla nhar, machi 3 swaye3 l-youm w ghedda t-3gaz!"},
+   {"id": "li02", "text": "45 min! 🛑 L-mokh khasso y-hdem had chi kamel. Ghedda n-kammlo, {name}. Daba sir dir chi haja okhra."},
+   {"id": "li03", "text": "Stop a {name}! Ma bghitkch t-hraq rassek. L-marathon kay-trbah b l-rythm, machi b sprint wahed. 🏃"},
+   {"id": "li04", "text": "Hard Limit! 45 min salaw. L-Français ghadi y-bqa hna ghedda. Nta daba khassek l-raha (wla révision réseau 😉)."}
+  ],
+  "final_lock": [
+   {"id": "fl01", "text": "🔒 Safi, l-player msddod htal 03:00. Ghedda n-tlaqaw, {name}. Sir n3es mzyan."},
+   {"id": "fl02", "text": "🔒 Grâce salat. L-hissa dyal l-youm kamla. Nta champion, walakin l-champions kay-rtaho hta houma."}
+  ],
+  "joker_ok": [
+   {"id": "jo01", "text": "Okey a {name}, had nhar n-dowzouhalk 🛡️ Dir ghir 10 min baraka 3lik asab3, lmohim ma t-waqqefch!"},
+   {"id": "jo02", "text": "Maqboul. 🛡️ Objectif l-youm: 10 min. Rtah mzyan w ghedda n-rja3o l-30 min."}
+  ],
+  "joker_refused": [
+   {"id": "jr01", "text": "Hmm... a {name}, hadchi ma kay-ban liya la imtihan la 3aya. Hadchi 3gaz. 10 min dyal l-vidéo ma ghadi y-qtlouk, walakin 30 ghadi y-sauviw l-mostaqbal dyalek. Bda daba."},
+   {"id": "jr02", "text": "Sraha? Joker refusé ❌ Ila kont ghadi t-scrolli, rah 3ndek l-waqt dyal l-Français. Hell vidéo w ghadi t-chkerni."}
+  ],
+  "radar": [
+   {"id": "ra01", "text": "{name} 3ndak t-koun kat-kdeb! Rah ma kat-kdebch 3liya asahbi, rah kat-dayya3 rassek. Ana ma khassnich hadchi, khasni n-chofek b3id!"},
+   {"id": "ra02", "text": "{name}, hadi tani marra. Ana sahbek, machi l-prof dyalek: ila kan chi 3gaz mkhebbi, rah ghir nta li ghadi t-khalles. Fakkar mzyan qbel ma t-confirmer."},
+   {"id": "ra03", "text": "Radar Anti-Kdoub 🚨 Kan-chof pattern: jokers/extensions kat-katter. Ma n-mna3kch, walakin goulha l-rassek b sraha: wach hadchi b sah?"}
+  ],
+  "exam_ok": [
+   {"id": "eo01", "text": "Safi a {name}, l-preuve maqboula 📚 Rak f Mode Imtihan (10 min/nhar) htal {exam_end}. Bon courage!"},
+   {"id": "eo02", "text": "Mode Imtihan activé htal {exam_end} ✅ 10 min l-youm, w rkkez f l-imtihanat. N-chofok men ba3d b 30 min!"}
+  ],
+  "exam_end": [
+   {"id": "ee01", "text": "L-imtihanat salaw 🎓 Mabrouk 3lik a {name}! Mn l-youm rja3na l-30 min. Yallah n-rbho l-wqt li fat."},
+   {"id": "ee02", "text": "Mode Imtihan tsalla. Objectif rja3 l-30 min. Nta deja waqef 3la rjlik, kammel!"}
+  ]
+ }
+}
