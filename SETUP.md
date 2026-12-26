@@ -95,7 +95,7 @@ Sur GitHub → **Settings** → **Secrets and variables** → **Actions** → **
 2. Clique sur **Run workflow** → choisis `slot: soir` → **Run workflow**.
 3. En ~15 secondes, tu reçois ton premier message Darija/Français sur Telegram avec le bouton **🎬 Bda l-hissa daba** !
 
-> 🕒 **Horaires automatiques (heure du Maroc `Africa/Casablanca`) :** `12:00`, `18:30`, `23:00` (gère automatiquement le passage UTC+1 / Ramadan UTC+0 sans jamais envoyer de doublon). Dès que tu valides ta journée (30 min, ou 10 min en Mode Imtihan/Joker), les rappels suivants s'arrêtent tout seuls.
+> 🕒 **Horaires automatiques (heure du Maroc `Africa/Casablanca`, GMT+0) :** ~`12:03`, ~`18:33`, ~`23:03` (minutes hors-pic + 2e essai de secours ~35 min après pour absorber les retards GitHub Actions, sans jamais envoyer de doublon). Dès que tu valides ta journée (30 min, ou 10 min en Mode Imtihan/Joker), les rappels suivants s'arrêtent tout seuls.
 
 ---
 

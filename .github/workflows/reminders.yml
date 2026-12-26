@@ -2,12 +2,15 @@ name: Rappels Telegram (Immersion FR)
 
 on:
   schedule:
-    # Heures Maroc (Africa/Casablanca) : 12:00, 18:30, 23:00
-    # On planifie les 2 équivalents UTC (UTC+1 normal + UTC+0 Ramadan) :
-    # scripts/send_reminders.py vérifie l'heure locale exacte Maroc + anti-doublon DB.
-    - cron: "0 11,12 * * *"    # Midi (12:00 Maroc)
-    - cron: "30 17,18 * * *"   # L-3chiya (18:30 Maroc)
-    - cron: "0 22,23 * * *"    # Lil / Alerte Streak (23:00 Maroc)
+    # Maroc est en GMT+0 permanent (Décret 2.26.530, sept. 2026).
+    # Minutes hors-pic (jamais :00 ni :30 -> évite la congestion / retards de 2-3h GitHub Actions)
+    # + 2e essai de secours ~35 min plus tard (zéro doublon grâce à sent_notifications + concurrency).
+    - cron: "3 12 * * *"     # Midi : 12:03 Maroc (principal)
+    - cron: "38 12 * * *"    # Midi : 12:38 Maroc (secours)
+    - cron: "33 18 * * *"    # L-3chiya : 18:33 Maroc (principal)
+    - cron: "12 19 * * *"    # L-3chiya : 19:12 Maroc (secours)
+    - cron: "3 23 * * *"     # Lil : 23:03 Maroc (principal)
+    - cron: "38 23 * * *"    # Lil : 23:38 Maroc (secours)
   workflow_dispatch:
     inputs:
       slot:
@@ -24,6 +27,11 @@ on:
         required: false
         type: boolean
         default: false
+
+# Empêche 2 runs (principal retardé + secours) de s'exécuter en parallèle et d'envoyer un doublon
+concurrency:
+  group: telegram-reminders
+  cancel-in-progress: false
 
 jobs:
   remind:

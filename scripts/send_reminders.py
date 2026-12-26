@@ -49,12 +49,13 @@ MONTHS_FR = [
     "juillet", "août", "septembre", "octobre", "novembre", "décembre",
 ]
 
-# Fenêtres locales Maroc (minutes depuis minuit) pour absorber les retards cron GitHub Actions.
-# Nuit couvre 22:45 -> 00:30 (toujours la même journée logique car reset à 03:00).
+# Fenêtres locales Maroc continues sans trou (11:50 -> 02:50, en minutes depuis minuit).
+# Absorbe tout retard GitHub Actions ; l'unicité (user_id, day, slot) dans sent_notifications
+# garantit qu'un seul message est envoyé par créneau et par journée logique.
 SLOT_WINDOWS = {
-    "midi": (11 * 60 + 45, 13 * 60 + 30),
-    "soir": (18 * 60 + 15, 20 * 60 + 0),
-    "nuit": (22 * 60 + 45, 24 * 60 + 30),
+    "midi": (11 * 60 + 50, 18 * 60 + 19),
+    "soir": (18 * 60 + 20, 22 * 60 + 49),
+    "nuit": (22 * 60 + 50, 26 * 60 + 50),  # 22:50 -> 02:50 (10 min avant reset 03:00)
 }
 
 
@@ -72,8 +73,8 @@ def logical_day(dt: datetime) -> date:
 
 def detect_slot(dt: datetime) -> str | None:
     mins = dt.hour * 60 + dt.minute
-    # 00:00..00:30 prolonge la fenêtre "nuit" (24*60 .. 24*60+30)
-    adj_mins = mins + 24 * 60 if dt.hour == 0 and dt.minute <= 30 else mins
+    # 00:00..02:59 appartient encore à la journée logique en cours (reset à 03:00)
+    adj_mins = mins + 24 * 60 if dt.hour < DAY_RESET_HOUR else mins
     for slot, (start, end) in SLOT_WINDOWS.items():
         if start <= adj_mins <= end:
             return slot
@@ -351,9 +352,13 @@ def main() -> int:
     today_str = today.isoformat()
     slot = args.force_slot or detect_slot(now)
 
-    log(f"🕒 Heure Maroc : {now.strftime('%Y-%m-%d %H:%M %Z')} | Journée logique : {today_str} | Créneau : {slot}")
+    log(
+        f"🕒 UTC : {now.astimezone(ZoneInfo('UTC')).strftime('%Y-%m-%d %H:%M')} | "
+        f"Maroc : {now.strftime('%Y-%m-%d %H:%M %Z')} | "
+        f"Journée logique : {today_str} | Créneau : {slot}"
+    )
     if not slot:
-        log("⏭️ Hors fenêtre de rappel (12:00 / 18:30 / 23:00 Maroc) — rien à faire.")
+        log("⏭️ Hors fenêtre active (02:51–11:49 Maroc) — rien à faire.")
         return 0
 
     sb_url = os.environ.get("SUPABASE_URL", "").strip()
